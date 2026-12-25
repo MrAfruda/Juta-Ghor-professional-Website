@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="bn">
 <head>
-<meta name="jg-version" content="round9-fixed93">
+<meta name="jg-version" content="round9-fixed94">
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>JUTA GHOR | জুতা ঘর — পুরুষ ও শিশুদের জুতা, পাইকারি</title>
@@ -12595,6 +12595,24 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     });
   }
   workFns.push(s3cWork);
+  /* FIXED94 P3: sizegrid class before first paint (was 60ms only) */
+  try {
+    var mo94s3c = new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var t = recs[i].target;
+        if (t && t.nodeType === 1 && t.closest && t.closest('div.fixed.inset-0')) { try { s3cWork(); } catch (e) {} return; }
+        var added = recs[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType === 1 && n.querySelector && (n.matches('div.fixed.inset-0') || n.querySelector('div.fixed.inset-0'))) { try { s3cWork(); } catch (e) {} return; }
+        }
+      }
+    });
+    (function boot94s3c() {
+      if (!document.body) { setTimeout(boot94s3c, 100); return; }
+      mo94s3c.observe(document.body, { childList: true, subtree: true });
+    })();
+  } catch (e94s3c) {}
 
   /* =================================================================
      S3D — QV lightbox mouse-wheel zoom + drag pan (owner addition
@@ -16056,9 +16074,9 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
   r36Css('div.jg-r31-sizegrid[data-jg33="sizegrid"] > div span { font-size:12px !important; line-height:1.2 !important; margin-bottom:4px !important; }');
   r36Css('div.jg-r31-sizegrid[data-jg33="sizegrid"] > div input { font-size:18px !important; line-height:1.25 !important; padding:6px 2px !important; }');
   r36Css('@media (min-width: 768px) { .jg-r33-qvgrid [data-jg33="sizecat"] { grid-column:1 / 4 !important; } .jg-r33-qvgrid [data-jg33="sizeshead"], .jg-r33-qvgrid [data-jg33="sizegrid"] { grid-column:4 / 13 !important; } }');
-  r36Css('[data-jg33="choosesize"] .jg-r9-kidsgrid { display:grid !important; grid-template-columns:repeat(4,1fr) !important; gap:10px !important; }');
-  r36Css('[data-jg33="choosesize"] .jg-r9-kidsgrid > button { width:100% !important; padding:14px 6px !important; font-size:15px !important; line-height:1.35 !important; white-space:normal !important; }');
-  r36Css('@media (max-width: 700px) { [data-jg33="choosesize"] .jg-r9-kidsgrid { grid-template-columns:repeat(2,1fr) !important; } }');
+  r36Css('[data-jg33="choosesize"] .jg-r9-kidsgrid { display:grid !important; grid-template-columns:repeat(4,1fr) !important; gap:10px !important; } div:where(.fixed.inset-0) div:where(.flex.flex-wrap.gap-2):has(>:where(button.px-3.py-2.rounded-lg.border.text-sm.font-bold.transition-all)) { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:10px !important; }'); /* FIXED94 P5: ungated from late r33 tag/r9f class */
+  r36Css('[data-jg33="choosesize"] .jg-r9-kidsgrid > button, div.fixed.inset-0 button.px-3.py-2.rounded-lg.border.text-sm.font-bold.transition-all { width:100% !important; padding:14px 6px !important; font-size:15px !important; line-height:1.35 !important; white-space:normal !important; transition-property:border-color,background-color,color,opacity !important; }'); /* FIXED94 P5: size must not animate */
+  r36Css('@media (max-width: 700px) { [data-jg33="choosesize"] .jg-r9-kidsgrid, div:where(.fixed.inset-0) div:where(.flex.flex-wrap.gap-2):has(>:where(button.px-3.py-2.rounded-lg.border.text-sm.font-bold.transition-all)) { grid-template-columns:repeat(2,1fr) !important; } }'); /* FIXED94 P5 */
   /* S7 CORRECTION (owner's screenshot of the delivered file,
      2026-12-06): the rules above only reach the bundle's NATIVE
      kids picker. When the bundle is served a kids product without
@@ -16079,7 +16097,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
      and click behaviour are untouched. */
   r36Css('@media (min-width: 768px) { .jg-r33-qvgrid .jg-r9f-kidspick { grid-column:1 / 13 !important; } }');
   r36Css('.jg-r9f-kidspick .jg-r9f-kidspick-grid { display:grid !important; grid-template-columns:repeat(4,1fr) !important; gap:10px !important; }');
-  r36Css('.jg-r9f-kidspick .jg-r9f-kidspick-grid > button { width:100% !important; padding:14px 6px !important; font-size:15px !important; line-height:1.35 !important; white-space:normal !important; }');
+  r36Css('.jg-r9f-kidspick .jg-r9f-kidspick-grid > button { width:100% !important; padding:14px 6px !important; font-size:15px !important; line-height:1.35 !important; white-space:normal !important; transition-property:border-color,background-color,color,opacity !important; }'); /* FIXED94 P5: fallback size must not animate */
   r36Css('@media (max-width: 700px) { .jg-r9f-kidspick .jg-r9f-kidspick-grid { grid-template-columns:repeat(2,1fr) !important; } }');
 
   /* ---- shared boot: body observer + interval (house pattern) ---- */
@@ -16685,6 +16703,26 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     val.after(pill);
   }
   workFns.push(s5Pill);
+  /* FIXED94 P2: menscat typography + Available pill before first
+     paint (was 60ms schedule only -> size header restyled late).
+     Dialog-scoped MO, idempotent pass, schedule stays backstop. */
+  try {
+    var mo94s5 = new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var t = recs[i].target;
+        if (t && t.nodeType === 1 && t.closest && t.closest('div.fixed.inset-0')) { try { s5Pill(); } catch (e) {} return; }
+        var added = recs[i].addedNodes;
+        for (var j = 0; j < added.length; j++) {
+          var n = added[j];
+          if (n.nodeType === 1 && n.querySelector && (n.matches('div.fixed.inset-0') || n.querySelector('div.fixed.inset-0'))) { try { s5Pill(); } catch (e) {} return; }
+        }
+      }
+    });
+    (function boot94s5() {
+      if (!document.body) { setTimeout(boot94s5, 100); return; }
+      mo94s5.observe(document.body, { childList: true, subtree: true });
+    })();
+  } catch (e94s5) {}
 
   /* =================================================================
      STEP 6 — ADMIN PANEL PIN + FINGERPRINT LOCK (local lock only).
@@ -19006,7 +19044,8 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     var st = grid.__jg39win;
     if (!st) return;
     var cards = qAll(':scope > div', grid);
-    var sorted = cards.slice().sort(function (a, b) { return sizeSort(s3CardSize(a), s3CardSize(b)); });
+    cards.forEach(function (c) { if (c.hasAttribute('data-jg66-disabled') && c.style.display !== 'none') c.style.display = 'none'; }); /* FIXED94 P2 */
+    var sorted = cards.filter(function (c) { return !c.hasAttribute('data-jg66-disabled'); }).sort(function (a, b) { return sizeSort(s3CardSize(a), s3CardSize(b)); });
     var total = sorted.length;
     var maxOff = Math.max(0, total - 5);
     if (st.off > maxOff) st.off = maxOff;
@@ -19812,10 +19851,10 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
   workFns.push(s9Wrap);
   var s9mo = new MutationObserver(function (recs) { /* FIXED87: dialog-scoped */
     for (var i = 0; i < recs.length; i++) { var t = recs[i].target;
-      if (t && t.nodeType === 1 && t.closest && t.closest('div.fixed.inset-0')) { try { s9Wrap(); } catch (e) {} return; }
+      if (t && t.nodeType === 1 && t.closest && t.closest('div.fixed.inset-0')) { try { s9Wrap(); } catch (e) {} try { s4QvGovern(); } catch (e) {} return; }
       var added = recs[i].addedNodes;
       for (var j = 0; j < added.length; j++) { var n = added[j];
-        if (n.nodeType === 1 && n.querySelector && (n.matches('div.fixed.inset-0') || n.querySelector('div.fixed.inset-0'))) { try { s9Wrap(); } catch (e) {} return; } } } });
+        if (n.nodeType === 1 && n.querySelector && (n.matches('div.fixed.inset-0') || n.querySelector('div.fixed.inset-0'))) { try { s9Wrap(); } catch (e) {} try { s4QvGovern(); } catch (e) {} return; } } } });
   (function s9Boot() {
     if (!document.body) { setTimeout(s9Boot, 100); return; }
     s9mo.observe(document.body, { childList: true, subtree: true });
@@ -19831,6 +19870,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
   var s9RafOn = false, s9RafStart = 0;
   function s9RafLoop() {
     try { s9Wrap(); } catch (e) {}
+    try { s4QvGovern(); } catch (e) {} /* FIXED94 P2: manual range pre-paint */
     var done = false;
     var dlg = qvDlg();
     if (dlg) { var sg = dlg.querySelector('[data-jg33="sizegrid"]'); if (sg && sg.closest('.jg-r38-sizebox')) done = true; }
@@ -20537,7 +20577,8 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     var st = grid.__jg39win;
     if (!st) return;
     var cards = qAll(':scope > div', grid);
-    var sorted = cards.slice().sort(function (a, b) { return sizeSort(s2CardSize(a), s2CardSize(b)); });
+    cards.forEach(function (c) { if (c.hasAttribute('data-jg66-disabled') && c.style.display !== 'none') c.style.display = 'none'; }); /* FIXED94 P2 */
+    var sorted = cards.filter(function (c) { return !c.hasAttribute('data-jg66-disabled'); }).sort(function (a, b) { return sizeSort(s2CardSize(a), s2CardSize(b)); });
     var total = sorted.length;
     var maxOff = Math.max(0, total - 5);
     if (st.off > maxOff) st.off = maxOff;
@@ -20555,7 +20596,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
   function s2Shift(grid, dir) {
     var st = grid.__jg39win;
     if (!st) return;
-    var total = qAll(':scope > div', grid).length;
+    var total = qAll(':scope > div:not([data-jg66-disabled])', grid).length; /* FIXED94 P2 */
     var maxOff = Math.max(0, total - 5);
     var off = dir > 0 ? Math.min(st.off + 5, maxOff) : Math.max(st.off - 5, 0);
     if (off === st.off) return;
@@ -20596,7 +20637,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
       if (next) next.remove();
       return;
     }
-    var total = qAll(':scope > div', grid).length;
+    var total = qAll(':scope > div:not([data-jg66-disabled])', grid).length; /* FIXED94 P2 */
     var maxOff = Math.max(0, total - 5);
     var st = grid.__jg39win;
     var off = st ? st.off : 0;
@@ -22211,7 +22252,8 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     var st = grid.__jg39win;
     if (!st) return null;
     var cards = qAll(':scope > div', grid);
-    var deco87 = cards.map(function (c) { return { c: c, s: cardSize(c) }; }); /* FIXED87 decorate-sort */
+    cards.forEach(function (c) { if (c.hasAttribute('data-jg66-disabled') && c.style.display !== 'none') c.style.display = 'none'; }); /* FIXED94 P2 */
+    var deco87 = cards.filter(function (c) { return !c.hasAttribute('data-jg66-disabled'); }).map(function (c) { return { c: c, s: cardSize(c) }; }); /* FIXED87 decorate-sort */
     deco87.sort(function (a, b) { return sizeCmp(a.s, b.s); });
     var sorted = deco87.map(function (d) { return d.c; });
     var total = sorted.length;
@@ -22242,7 +22284,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     var next = right.querySelector(':scope > .jg-r48-arrow.jg-r48-next');
     /* FIXED85: <=5 sizes need no arrows — do not create glyph buttons at
        all (their late insertion was the visible late '›' text). */
-    if ((!prev || !next) && qAll(':scope > div', grid).length <= 5) {
+    if ((!prev || !next) && qAll(':scope > div:not([data-jg66-disabled])', grid).length <= 5) { /* FIXED94 P2 */
       var st0 = grid.__jg39win;
       if (!st0 || st0.sku !== found.sku) { st0 = { off: 0, sku: found.sku }; grid.__jg39win = st0; }
       applyWin(grid);
@@ -22260,7 +22302,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
           ev.preventDefault(); ev.stopPropagation();
           var st = grid.__jg39win;
           if (!st) return;
-          var total = qAll(':scope > div', grid).length;
+          var total = qAll(':scope > div:not([data-jg66-disabled])', grid).length; /* FIXED94 P2 */
           var maxOff = Math.max(0, total - 5);
           st.off = Math.min(maxOff, Math.max(0, st.off + dir));
           applyWin(grid);
@@ -22901,6 +22943,7 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
         else syncPill(kb, st, false, false);
         continue;
       }
+      if (/^JG-K-/.test(sku)) continue; /* FIXED94 P1: kids pill via kid branch only */
       var label = null, all = card.querySelectorAll('span');
       for (var k = 0; k < all.length; k++) {
         var t = all[k].textContent.trim();
@@ -23039,8 +23082,23 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
     setTimeout(function () { paintQueued = false; paint(); }, 200);
   }
   try {
-    new MutationObserver(queuePaint)
-      .observe(document.documentElement, { childList: true, subtree: true });
+    new MutationObserver(function (records) {
+      /* FIXED94 P1: pill must exist before first paint of switched
+         cards — paintCards synchronously in this microtask when
+         cards are touched; everything else keeps the 200ms queue. */
+      var touchCards = false;
+      for (var i = 0; i < records.length && !touchCards; i++) {
+        var r = records[i];
+        if (r.target && r.target.closest && r.target.closest('[data-product-card]')) touchCards = true;
+        else for (var j = 0; j < r.addedNodes.length; j++) {
+          var n = r.addedNodes[j];
+          if (n.nodeType === 1 && ((n.matches && n.matches('[data-product-card]')) ||
+              (n.querySelector && n.querySelector('[data-product-card]')))) { touchCards = true; break; }
+        }
+      }
+      if (touchCards) { try { paintCards(); } catch (e) {} }
+      queuePaint();
+    }).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
   setInterval(paint, 10000); /* FIXED81 chunk A: MO is primary; slow safety only */
   window.addEventListener('storage', queuePaint);
@@ -29318,9 +29376,13 @@ html.jg-admin-dark .jg-memo-backdrop .jg-memo-btn-primary { background: #262626;
         var s = cardSize(ch);
         if (!s) return;
         if (enabled.indexOf(s) === -1) {
+          /* FIXED94 P2: mark disabled so window layers (r39/r42/r48)
+             never un-hide it — that fight blinked the chip forever. */
+          if (!ch.hasAttribute('data-jg66-disabled')) ch.setAttribute('data-jg66-disabled', '1');
           if (ch.style.display !== 'none') { ch.style.display = 'none'; stats.qvHidden++; }
         } else {
           present[s] = ch;
+          if (ch.hasAttribute('data-jg66-disabled')) ch.removeAttribute('data-jg66-disabled');
           if (ch.style.display === 'none' && !grid.classList.contains('jg-r39-win')) ch.style.display = '';
         }
       });
@@ -29955,7 +30017,7 @@ div.fixed.inset-0[data-jg81b-kidprice] .jg-r60-disc{display:none!important}
 .jg81b-thumbs{scrollbar-width:none}
 .jg81b-thumbs::-webkit-scrollbar{display:none}
 .jg81b-thumbs-fit{overflow-x:hidden!important}
-.jg81b-thumbs-fit>button{flex:1 1 0!important;width:auto!important;min-width:0!important;height:auto!important;aspect-ratio:1/1}
+.jg81b-thumbs-fit>button{flex:1 1 0!important;width:auto!important;min-width:0!important;height:auto!important;aspect-ratio:1/1;transition-property:border-color,opacity!important /* FIXED94 P3: fit sizing must not animate (pushed notice down) */}
 </style>
 <script id="jg-r81b-script">
 (function () {
